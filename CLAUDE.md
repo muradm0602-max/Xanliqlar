@@ -168,7 +168,7 @@ REA-nın məqsədi başqa oyunlardan **kod kopyalamaq deyil, həll üsullarını
 ## 9. Mərhələlər (roadmap)
 
 - [x] **M0 — REA:** OpenFront və Unciv analizi, `docs/rea/` qeydləri
-- [ ] **M1 — Xəritə:** `provinces.png` + PixiJS render, zoom/pan, əyalət üzərinə klik, məlumat paneli
+- [x] **M1 — Xəritə:** `provinces.png` + PixiJS render, zoom/pan, əyalət üzərinə klik, məlumat paneli _(test xəritəsi ilə; həqiqi xəritə M2-də)_
 - [ ] **M2 — Data:** 10 xanlıq, ~40 əyalət, başlanğıc 1747 vəziyyəti (mənbəli)
 - [ ] **M3 — Növbə dövrü:** iqtisadiyyat, gəlir/xərc, tarix sayğacı
 - [ ] **M4 — Hərbi:** qoşun hərəkəti, döyüş, mühasirə
