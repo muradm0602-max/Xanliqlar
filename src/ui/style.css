@@ -1,0 +1,11 @@
+html, body { margin: 0; height: 100%; background: #10161e; color: #e8e0cc; font-family: system-ui, sans-serif; }
+#map { position: fixed; inset: 0; }
+#hud {
+  position: fixed; top: 12px; left: 12px; display: flex; gap: 12px; align-items: center;
+  padding: 8px 12px; background: rgba(16, 22, 30, 0.85); border: 1px solid #3a4654; border-radius: 6px;
+}
+#hud button {
+  font: inherit; padding: 4px 12px; cursor: pointer;
+  background: #6b4f2a; color: #f3e9d2; border: 1px solid #a07c48; border-radius: 4px;
+}
+#hud button:disabled { opacity: 0.5; cursor: default; }
