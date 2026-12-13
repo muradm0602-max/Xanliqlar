@@ -1,1 +1,32 @@
-[]
+[
+  {
+    "id": "test_khanate_a",
+    "name_az": "Test xanlığı A",
+    "name_en": "Test Khanate A",
+    "sources": [],
+    "confidence": "low",
+    "notes": "M1 test datası (scripts/gen-placeholder-map.ts). Tarixi deyil; M2-də əvəz olunacaq.",
+    "color": "#b5523b",
+    "kind": "khanate"
+  },
+  {
+    "id": "test_khanate_b",
+    "name_az": "Test xanlığı B",
+    "name_en": "Test Khanate B",
+    "sources": [],
+    "confidence": "low",
+    "notes": "M1 test datası (scripts/gen-placeholder-map.ts). Tarixi deyil; M2-də əvəz olunacaq.",
+    "color": "#3f7a5a",
+    "kind": "khanate"
+  },
+  {
+    "id": "test_khanate_c",
+    "name_az": "Test xanlığı C",
+    "name_en": "Test Khanate C",
+    "sources": [],
+    "confidence": "low",
+    "notes": "M1 test datası (scripts/gen-placeholder-map.ts). Tarixi deyil; M2-də əvəz olunacaq.",
+    "color": "#c9a227",
+    "kind": "khanate"
+  }
+]

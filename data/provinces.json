@@ -1,1 +1,92 @@
-[]
+[
+  {
+    "id": "test_a1",
+    "name_az": "Test əyaləti A1",
+    "name_en": "Test province A1",
+    "sources": [],
+    "confidence": "low",
+    "notes": "M1 test datası (scripts/gen-placeholder-map.ts). Tarixi deyil; M2-də əvəz olunacaq.",
+    "color": "#e6194b",
+    "ownerId1747": "test_khanate_a"
+  },
+  {
+    "id": "test_a2",
+    "name_az": "Test əyaləti A2",
+    "name_en": "Test province A2",
+    "sources": [],
+    "confidence": "low",
+    "notes": "M1 test datası (scripts/gen-placeholder-map.ts). Tarixi deyil; M2-də əvəz olunacaq.",
+    "color": "#3cb44b",
+    "ownerId1747": "test_khanate_a"
+  },
+  {
+    "id": "test_a3",
+    "name_az": "Test əyaləti A3",
+    "name_en": "Test province A3",
+    "sources": [],
+    "confidence": "low",
+    "notes": "M1 test datası (scripts/gen-placeholder-map.ts). Tarixi deyil; M2-də əvəz olunacaq.",
+    "color": "#ffe119",
+    "ownerId1747": "test_khanate_a"
+  },
+  {
+    "id": "test_b1",
+    "name_az": "Test əyaləti B1",
+    "name_en": "Test province B1",
+    "sources": [],
+    "confidence": "low",
+    "notes": "M1 test datası (scripts/gen-placeholder-map.ts). Tarixi deyil; M2-də əvəz olunacaq.",
+    "color": "#4363d8",
+    "ownerId1747": "test_khanate_b"
+  },
+  {
+    "id": "test_b2",
+    "name_az": "Test əyaləti B2",
+    "name_en": "Test province B2",
+    "sources": [],
+    "confidence": "low",
+    "notes": "M1 test datası (scripts/gen-placeholder-map.ts). Tarixi deyil; M2-də əvəz olunacaq.",
+    "color": "#f58231",
+    "ownerId1747": "test_khanate_b"
+  },
+  {
+    "id": "test_b3",
+    "name_az": "Test əyaləti B3",
+    "name_en": "Test province B3",
+    "sources": [],
+    "confidence": "low",
+    "notes": "M1 test datası (scripts/gen-placeholder-map.ts). Tarixi deyil; M2-də əvəz olunacaq.",
+    "color": "#911eb4",
+    "ownerId1747": "test_khanate_b"
+  },
+  {
+    "id": "test_c1",
+    "name_az": "Test əyaləti C1",
+    "name_en": "Test province C1",
+    "sources": [],
+    "confidence": "low",
+    "notes": "M1 test datası (scripts/gen-placeholder-map.ts). Tarixi deyil; M2-də əvəz olunacaq.",
+    "color": "#46f0f0",
+    "ownerId1747": "test_khanate_c"
+  },
+  {
+    "id": "test_c2",
+    "name_az": "Test əyaləti C2",
+    "name_en": "Test province C2",
+    "sources": [],
+    "confidence": "low",
+    "notes": "M1 test datası (scripts/gen-placeholder-map.ts). Tarixi deyil; M2-də əvəz olunacaq.",
+    "color": "#f032e6",
+    "ownerId1747": "test_khanate_c"
+  },
+  {
+    "id": "test_n1",
+    "name_az": "Test əyaləti N1",
+    "name_en": "Test province N1",
+    "sources": [],
+    "confidence": "low",
+    "notes": "M1 test datası (scripts/gen-placeholder-map.ts). Tarixi deyil; M2-də əvəz olunacaq.",
+    "color": "#bcf60c",
+    "ownerId1747": null
+  }
+]
