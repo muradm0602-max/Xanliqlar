@@ -62,7 +62,8 @@ export async function createMapView(container: HTMLElement, opts: MapViewOptions
   container.appendChild(app.canvas);
 
   const world = new Container();
-  const provinceLayer = createProvinceLayer(idMap, count);
+  const bboxes = labels.provinces.map(({ bbox: [x0, y0, x1, y1] }) => ({ x0, y0, x1, y1 }));
+  const provinceLayer = createProvinceLayer(idMap, count, (index) => bboxes[index - 1]);
   const labelLayer = createLabelLayer(labels, opts.nameOf);
   world.addChild(provinceLayer.sprite);
   app.stage.addChild(world, labelLayer.container);
@@ -102,14 +103,16 @@ export async function createMapView(container: HTMLElement, opts: MapViewOptions
   const setHovered = (index: number): void => {
     container.style.cursor = index ? 'pointer' : '';
     if (index === hovered) return;
+    const previous = hovered;
     hovered = index;
-    provinceLayer.setColors(colorOf);
+    provinceLayer.setColors(colorOf, [previous, index]);
   };
 
   const setSelected = (index: number): void => {
     if (index === selected) return;
+    const previous = selected;
     selected = index;
-    provinceLayer.setColors(colorOf);
+    provinceLayer.setColors(colorOf, [previous, index]);
   };
 
   const pickAt = (sx: number, sy: number): number => {

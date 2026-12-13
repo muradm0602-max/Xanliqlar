@@ -5,7 +5,7 @@ import { CanvasSource, Container, Sprite, Text, Texture } from 'pixi.js';
 import { worldToScreen, type Camera } from './camera';
 import type { IdMap } from './idMap';
 import type { ProvinceLabels } from './labels';
-import { buildPalette, computeBorders, paint, type Palette } from './recolor';
+import { buildPalette, computeBorders, paint, unionRect, type Palette, type Rect } from './recolor';
 
 const OWNER_EDGE = 0x1c1712;
 
@@ -13,11 +13,15 @@ export interface ProvinceLayer {
   readonly sprite: Sprite;
   /** ownerOf[index] = owner key (-1 unowned). Recomputes borders. */
   setOwners(ownerOf: ArrayLike<number>): void;
-  /** Fill colour per province index. Cheap: palette + repaint only. */
-  setColors(colorOf: (index: number) => number): void;
+  /**
+   * Fill colour per province index. With `changed`, only the bounding boxes of
+   * those provinces are repainted (hover/selection); otherwise the whole map.
+   */
+  setColors(colorOf: (index: number) => number, changed?: readonly number[]): void;
 }
 
-export function createProvinceLayer(map: IdMap, count: number): ProvinceLayer {
+/** bboxOf(index) = inclusive pixel bounds of a province (from province-labels.json). */
+export function createProvinceLayer(map: IdMap, count: number, bboxOf: (index: number) => Rect | undefined): ProvinceLayer {
   const canvas = document.createElement('canvas');
   canvas.width = map.width;
   canvas.height = map.height;
@@ -30,10 +34,11 @@ export function createProvinceLayer(map: IdMap, count: number): ProvinceLayer {
   let borders: Uint8Array = new Uint8Array(map.width * map.height);
   let palette: Palette | null = null;
 
-  const redraw = (): void => {
+  const redraw = (rect?: Rect): void => {
     if (!palette) return;
-    paint(map, borders, palette, image.data);
-    ctx.putImageData(image, 0, 0);
+    paint(map, borders, palette, image.data, rect);
+    if (rect) ctx.putImageData(image, 0, 0, rect.x0, rect.y0, rect.x1 - rect.x0 + 1, rect.y1 - rect.y0 + 1);
+    else ctx.putImageData(image, 0, 0);
     source.update();
   };
 
@@ -43,9 +48,14 @@ export function createProvinceLayer(map: IdMap, count: number): ProvinceLayer {
       borders = computeBorders(map, ownerOf);
       redraw();
     },
-    setColors(colorOf) {
+    setColors(colorOf, changed) {
       palette = buildPalette(count, colorOf, OWNER_EDGE);
-      redraw();
+      if (changed === undefined) {
+        redraw();
+        return;
+      }
+      const rect = unionRect(changed.filter((i) => i > 0).map(bboxOf));
+      if (rect) redraw(rect);
     },
   };
 }

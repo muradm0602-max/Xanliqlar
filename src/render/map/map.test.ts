@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { constrain, fitCamera, MAX_SCALE, screenToWorld, worldToScreen, zoomAt, type Camera } from './camera';
 import { idsFromRgba, pickIndex, type IdMap } from './idMap';
-import { BORDER_NONE, BORDER_OWNER, BORDER_PROVINCE, buildPalette, computeBorders, mix, paint } from './recolor';
+import { BORDER_NONE, BORDER_OWNER, BORDER_PROVINCE, buildPalette, computeBorders, mix, paint, unionRect } from './recolor';
 
 function idMap(rows: readonly string[]): IdMap {
   return { width: rows[0]!.length, height: rows.length, ids: Uint8Array.from(rows.join(''), (c) => Number(c)) };
@@ -76,6 +76,21 @@ describe('recolor', () => {
     expect([...out.slice(4, 8)]).toEqual([1, 2, 3, 255]);
     paint(one, Uint8Array.from([BORDER_NONE, BORDER_NONE]), palette, out);
     expect([...out]).toEqual([255, 0, 0, 255, 0, 255, 0, 255]);
+  });
+
+  it('repaints only the given rectangle', () => {
+    const grid = idMap(['112', '112']);
+    const palette = buildPalette(2, (i) => (i === 1 ? 0x0000ff : 0x00ff00), 0);
+    const out = new Uint8Array(6 * 4).fill(7);
+    paint(grid, new Uint8Array(6), palette, out, { x0: 1, y0: 1, x1: 2, y1: 1 });
+    expect([...out.slice(0, 12)]).toEqual(new Array(12).fill(7)); // row 0 untouched
+    expect([...out.slice(12, 16)]).toEqual([7, 7, 7, 7]); // (0,1) outside the rect
+    expect([...out.slice(16, 24)]).toEqual([0, 0, 255, 255, 0, 255, 0, 255]);
+  });
+
+  it('unions rectangles and skips missing ones', () => {
+    expect(unionRect([{ x0: 2, y0: 5, x1: 4, y1: 6 }, undefined, { x0: 0, y0: 7, x1: 3, y1: 9 }])).toEqual({ x0: 0, y0: 5, x1: 4, y1: 9 });
+    expect(unionRect([undefined])).toBeNull();
   });
 
   it('mixes colours per channel', () => {

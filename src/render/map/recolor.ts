@@ -82,13 +82,44 @@ export function buildPalette(count: number, colorOf: (index: number) => number, 
   return { fill, provinceEdge, ownerEdge };
 }
 
-/** Writes RGBA pixels for the whole map into `out` (length width * height * 4). */
-export function paint(map: IdMap, borders: Uint8Array, palette: Palette, out: Uint8ClampedArray | Uint8Array): void {
-  const { ids } = map;
+/** Inclusive pixel rectangle. */
+export interface Rect {
+  readonly x0: number;
+  readonly y0: number;
+  readonly x1: number;
+  readonly y1: number;
+}
+
+/** Smallest rectangle covering all given rectangles (null if none). */
+export function unionRect(rects: readonly (Rect | undefined)[]): Rect | null {
+  let r: Rect | null = null;
+  for (const b of rects) {
+    if (!b) continue;
+    r = r === null ? b : {
+      x0: Math.min(r.x0, b.x0), y0: Math.min(r.y0, b.y0),
+      x1: Math.max(r.x1, b.x1), y1: Math.max(r.y1, b.y1),
+    };
+  }
+  return r;
+}
+
+/**
+ * Writes RGBA pixels into `out` (length width * height * 4). With `rect`, only
+ * that area is repainted — used for hover/selection so a full 2 Mpx map does
+ * not have to be redrawn on every mouse move.
+ */
+export function paint(
+  map: IdMap, borders: Uint8Array, palette: Palette, out: Uint8ClampedArray | Uint8Array, rect?: Rect,
+): void {
+  const { ids, width } = map;
+  const x0 = Math.max(0, rect?.x0 ?? 0);
+  const y0 = Math.max(0, rect?.y0 ?? 0);
+  const x1 = Math.min(width - 1, rect?.x1 ?? width - 1);
+  const y1 = Math.min(map.height - 1, rect?.y1 ?? map.height - 1);
   const er = (palette.ownerEdge >> 16) & 0xff;
   const eg = (palette.ownerEdge >> 8) & 0xff;
   const eb = palette.ownerEdge & 0xff;
-  for (let p = 0; p < ids.length; p++) {
+  for (let y = y0; y <= y1; y++) for (let p = y * width + x0, end = y * width + x1; p <= end; p++) {
     const o = p * 4;
     const cls = borders[p]!;
     if (cls === BORDER_OWNER) {
