@@ -1,6 +1,6 @@
 // Build-time map pipeline (run: npm run build:map).
 //
-// Reads  public/map/provinces.png  (one unique RGB colour per province)
+// Reads  assets/map/provinces.png  (one unique RGB colour per province; not shipped to the browser)
 //        data/provinces.json       (id + color for each province)
 // Writes data/adjacency.json        (province id → neighbour ids; the only map data core uses)
 //        data/province-labels.json  (index, label anchor, bbox, pixel count; render only)
@@ -11,13 +11,14 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { PNG } from 'pngjs';
 import { indexPixels, type MapIssue, type ProvinceColorEntry } from './map/indexing.ts';
+import { readProvinceColors } from './map/provinceColors.ts';
 import { componentSizes, computeAdjacency, type IdGrid } from './map/topology.ts';
 import { computeGeometry } from './map/geometry.ts';
 
 const root = new URL('../', import.meta.url);
 const path = (rel: string): URL => new URL(rel, root);
 
-const SOURCE_PNG = 'public/map/provinces.png';
+const SOURCE_PNG = 'assets/map/provinces.png';
 const PROVINCES_JSON = 'data/provinces.json';
 const OUT_IDS_PNG = 'public/map/province-ids.png';
 const OUT_ADJACENCY = 'data/adjacency.json';
@@ -25,19 +26,6 @@ const OUT_LABELS = 'data/province-labels.json';
 
 const MIN_FRAGMENT_PIXELS = 64; // smaller detached pieces are drawing mistakes
 const MIN_PROVINCE_PIXELS = 400; // smaller provinces are hard to click
-
-function readProvinceColors(): ProvinceColorEntry[] {
-  const raw: unknown = JSON.parse(readFileSync(path(PROVINCES_JSON), 'utf8'));
-  if (!Array.isArray(raw)) throw new Error(`${PROVINCES_JSON}: expected an array`);
-  return raw.map((r: unknown, i) => {
-    if (typeof r !== 'object' || r === null) throw new Error(`${PROVINCES_JSON}[${i}]: expected an object`);
-    const { id, color } = r as { id?: unknown; color?: unknown };
-    if (typeof id !== 'string' || typeof color !== 'string') {
-      throw new Error(`${PROVINCES_JSON}[${i}]: "id" and "color" must be strings`);
-    }
-    return { id, color };
-  });
-}
 
 function checkPieces(grid: IdGrid, provinces: readonly ProvinceColorEntry[], issues: MapIssue[]): void {
   const pieces = componentSizes(grid, provinces.length);
@@ -84,7 +72,7 @@ function writeJson(rel: string, value: unknown): void {
 }
 
 function main(): void {
-  const provinces = readProvinceColors();
+  const provinces = readProvinceColors(path(PROVINCES_JSON));
   const png = PNG.sync.read(readFileSync(path(SOURCE_PNG)));
   const { ids, issues } = indexPixels(png, provinces);
   const grid: IdGrid = { width: png.width, height: png.height, ids };

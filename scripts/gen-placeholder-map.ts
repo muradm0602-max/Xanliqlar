@@ -1,11 +1,11 @@
 // Generates a FAKE test map for M1 (run: npm run map:placeholder).
 //
-// Writes public/map/provinces.png, data/provinces.json and data/khanates.json
+// Writes assets/map/provinces.png, data/provinces.json and data/khanates.json
 // with obviously invented "test_" provinces and khanates. Nothing here is
 // historical; M2 replaces it with sourced data. To avoid destroying real data,
 // the script refuses to run if those JSON files contain any non-"test_" id.
 
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { PNG } from 'pngjs';
 
 const root = new URL('../', import.meta.url);
@@ -115,7 +115,8 @@ function main(): void {
     };
   });
 
-  writeFileSync(path('public/map/provinces.png'), drawPng());
+  mkdirSync(path('assets/map/'), { recursive: true });
+  writeFileSync(path('assets/map/provinces.png'), drawPng());
   writeFileSync(path('data/khanates.json'), `${JSON.stringify(khanates, null, 2)}\n`);
   writeFileSync(path('data/provinces.json'), `${JSON.stringify(provinces, null, 2)}\n`);
   console.log(`gen-placeholder-map: ${provinces.length} test provinces, ${khanates.length} test khanates written.`);

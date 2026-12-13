@@ -46,14 +46,19 @@ TypeScript (strict), Vite, PixiJS v8, Vitest. UI framework yoxdur. Server yoxdur
 Xəritə build vaxtı bir dəfə hazırlanır, brauzer yalnız hazır nəticəni yükləyir:
 
 ```
-public/map/provinces.png ──┐                    ┌─► public/map/province-ids.png  (hər pikseldə əyalətin nömrəsi)
-                           ├─ npm run build:map ─┼─► data/adjacency.json          (qonşu əyalətlər)
-data/provinces.json ───────┘                    └─► data/province-labels.json    (ad yerləri, sərhəd qutuları)
+npm run geo:fetch      açıq geodata → assets/geo/  (bir dəfə; nəticə repoya commit olunur)
+                         land.json, lakes.json   Natural Earth 1:10m (public domain; müasir su anbarları çıxarılıb)
+                         ohm.json                OpenHistoricalMap: İrəvan və Naxçıvan xanlıqları (CC0)
+
+npm run map:provinces  assets/geo/* + assets/geo/province-seeds.json + data/provinces.json
+                         → assets/map/provinces.png   (hər əyalət bir rəngdə; brauzerə getmir)
+                         → (build:map) public/map/province-ids.png, data/adjacency.json, data/province-labels.json
 ```
 
-- `provinces.png`-də hər əyalət unikal bir rəngdədir, dəniz və xəritədən kənar sahə şəffafdır.
-- Şəkildə naməlum rəng (məsələn, hamarlanmış kənarlar), kiçik qırıq parça və ya xəritədə olmayan əyalət olsa, skript heç nə yazmadan dayanır və xətanın yerini göstərir.
-- `npm run map:placeholder` test xəritəsini yenidən yaradır. Data fayllarında həqiqi data olsa, işləməkdən imtina edir.
+- Əyalət sərhədləri **ən yaxın nöqtə** üsulu ilə qurulur: hər əyalət bir neçə tarixi yaşayış məntəqəsi ilə təsvir olunur (`province-seeds.json`), hər quru pikseli ən yaxın məntəqənin əyalətinə düşür. OpenHistoricalMap-də sərhədi olan xanlıqların daxilində bu bölgü həmin sərhədi keçmir. Belə qurulmuş sərhədlər təxminidir (`confidence: "low"`) və sonra tarixi xəritələrlə dəqiqləşdiriləcək.
+- Xəritə çərçivəsi 37–44.5°N, 42.5–51°E, 1280×1491 px (~0.5 km/px).
+- `assets/map/provinces.png`-i rəssamlıq proqramında əl ilə də düzəltmək olar. Yalnız kənarları hamarlanmayan **qələm** aləti istifadə edilməlidir. `npm run build:map` naməlum rəng, kiçik qırıq parça və ya xəritədə olmayan əyalət görsə, heç nə yazmadan dayanır və xətanın yerini göstərir.
+- `npm run map:placeholder` M1 test xəritəsini yenidən yaradır. Data fayllarında həqiqi data olsa, işləməkdən imtina edir.
 
 ## Qovluq strukturu
 
@@ -61,7 +66,8 @@ data/provinces.json ───────┘                    └─► data/p
 data/            tarixi data (JSON) və xəritədən yaradılan fayllar
 docs/rea/        başqa oyunların və mənbələrin analiz hesabatları
 docs/sources.md  mənbələrin siyahısı
-public/map/      xəritə şəkilləri
+assets/          xəritə üçün mənbə data (brauzerə getmir)
+public/map/      brauzerin yüklədiyi xəritə faylı
 scripts/         build vaxtı işləyən skriptlər (xəritə pipeline-ı)
 src/core/        oyun simulyasiyası (render və UI-dan asılı deyil, ayrıca test olunur)
 src/render/      PixiJS xəritə

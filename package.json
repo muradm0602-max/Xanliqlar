@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && tsc --noEmit -p tsconfig.scripts.json && vite build",
+    "geo:fetch": "node scripts/geo/fetch-inputs.ts",
+    "map:provinces": "node scripts/geo/build-provinces-png.ts && node scripts/build-map.ts",
     "build:map": "node scripts/build-map.ts",
     "map:placeholder": "node scripts/gen-placeholder-map.ts && node scripts/build-map.ts",
     "preview": "vite preview",
